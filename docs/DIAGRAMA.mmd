@@ -1,0 +1,25 @@
+flowchart TD
+  A[Inicio: Reporte de incidente] --> B[Recopilar datos básicos]
+  B --> C[ipconfig / ifconfig]
+  C --> D{¿IP válida?}
+  D -- No --> E[Revisar DHCP / ipconfig /release & /renew]
+  D -- Sí --> F[ping 127.0.0.1]
+  F --> G{Loopback OK?}
+  G -- No --> H[Reparar pila TCP/IP]
+  G -- Sí --> I[ping puerta_enlace]
+  I --> J{Gateway responde?}
+  J -- No --> K[Revisar enlace físico / switch / VLAN]
+  J -- Sí --> L[ping 8.8.8.8]
+  L --> M{IP pública responde?}
+  M -- No --> N[Escalar a ISP / revisar NAT]
+  M -- Sí --> O[ping nombre_dominio]
+  O --> P{Resuelve DNS?}
+  P -- No --> Q[nslookup; cambiar DNS temporalmente a 8.8.8.8]
+  P -- Sí --> R[tracert/traceroute]
+  R --> S{Ruta OK?}
+  S -- No --> T[Identificar salto problemático → Escalar a proveedor]
+  S -- Sí --> U[netstat -ano]
+  U --> V{Proceso o puerto problemático?}
+  V -- Sí --> W[Identificar PID y detener/procesar según política de seguridad]
+  V -- No --> X[Restaurar servicio, documentar y cerrar incidente]
+  X --> Z[Fin]
